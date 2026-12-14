@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed: one internet outage, a pile of repair notices.** Every entry raised its own "SLF service unreachable" notice, and after six hours without internet every IMIS station and study plot added a "not reachable" notice of its own: one night offline with a few entries came to 17 notices. Now there is one notice per SLF host (`aws.slf.ch`, `measurement-api.slf.ch`), shared by all entries, and it goes away once every entry reaches the host again. A station gets its own notice only when the service answers but that station fails, not when nothing can be reached at all.
+
 ## 1.10.0 — 2026-11-30
 
 - **The cards update themselves.** The card file is no longer cached by the browser for 31 days: the browser now asks Home Assistant on every page load whether the file has changed and gets a short "not modified" until an update of the integration brings a new one. The `?v=…` at the end of the resource URL no longer has to be raised after an update; existing resource entries keep working as they are. Right after this update a browser can still hold the old copy for the URL it knows; one hard reload (Ctrl+F5, or "Reset frontend cache" in the Companion app) settles that for good.
