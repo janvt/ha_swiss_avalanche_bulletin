@@ -1,7 +1,7 @@
 # Swiss Avalanche Bulletin (SLF)
 
 [![marketplace_badge](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://hacs.xyz/docs/marketplace/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/prusuino/ha_swiss_avalanche_bulletin/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/v/release/prusuino/ha_swiss_avalanche_bulletin)](https://github.com/prusuino/ha_swiss_avalanche_bulletin/releases)
 [![Validate](https://github.com/prusuino/ha_swiss_avalanche_bulletin/actions/workflows/validate.yml/badge.svg)](https://github.com/prusuino/ha_swiss_avalanche_bulletin/actions/workflows/validate.yml)
 [![Tests](https://github.com/prusuino/ha_swiss_avalanche_bulletin/actions/workflows/tests.yml/badge.svg)](https://github.com/prusuino/ha_swiss_avalanche_bulletin/actions/workflows/tests.yml)
@@ -119,7 +119,7 @@ The card file is served by the integration, but you register it as a Lovelace re
 | URL | `/slf_avalanche/static/slf-imis-card.js` |
 | Resource type | JavaScript module |
 
-Then reload the page (Ctrl/Cmd+Shift+R). The card appears as **SLF Station** in the normal card picker, with its visual editor — its station picker lists your IMIS stations and study plots alike; the same file also contains the [dashboard strategy](#dashboard), so this one resource covers both.
+Then reload the page (Ctrl/Cmd+Shift+R). The card appears as **SLF Station** in the normal card picker, with its visual editor — its station picker lists your IMIS stations and study plots alike; the same file also contains the [dashboard strategy](https://github.com/prusuino/ha_swiss_avalanche_bulletin#dashboard), so this one resource covers both.
 
 > **After updating the integration:** nothing to do. Since 1.10.0 the browser asks Home Assistant on every page load whether the card file has changed, so a new version arrives on its own. A resource entry with `?v=…` at the end, as earlier versions asked for, keeps working; if your browser still shows the old card right after the update to 1.10.0, reload once with Ctrl+F5 / Cmd+Shift+R (in the Companion app: Settings → Companion app → Debugging → Reset frontend cache).
 
@@ -127,7 +127,7 @@ Then reload the page (Ctrl/Cmd+Shift+R). The card appears as **SLF Station** in 
 
 The strategy is a recipe Home Assistant renders in the browser, rather than a dashboard written into your configuration. Nothing is stored, nothing is overwritten, and the result follows your config entries — add a location or a station favourite and it appears on the next page load; remove one and it is gone, with no leftover card.
 
-Requires the card [registered as a resource](#adding-the-card-as-a-resource-once) (the strategy ships in the same file). Then:
+Requires the card [registered as a resource](https://github.com/prusuino/ha_swiss_avalanche_bulletin#adding-the-card-as-a-resource-once) (the strategy ships in the same file). Then:
 
 1. **Settings → Dashboards → + Add dashboard → New dashboard from scratch**, give it a name.
 2. Open it, then **✏️ (edit) → ⋮ → Raw configuration editor**.
@@ -289,7 +289,7 @@ The integration is listed in the Marketplace default catalog (formerly the HACS 
 
 ## Data source & license
 
-This integration reads live data from the SLF's public bulletin API (`aws.slf.ch`) and the official SLF measurement API (`measurement-api.slf.ch`). That data is licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, separate from this repository's MIT license — see [NOTICE.md](NOTICE.md) for the required attribution. Every sensor and the bundled card set the SLF attribution accordingly.
+This integration reads live data from the SLF's public bulletin API (`aws.slf.ch`) and the official SLF measurement API (`measurement-api.slf.ch`). That data is licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, separate from this repository's MIT license — see [NOTICE.md](https://github.com/prusuino/ha_swiss_avalanche_bulletin/blob/main/NOTICE.md) for the required attribution. Every sensor and the bundled card set the SLF attribution accordingly.
 
 ## Removal
 
@@ -316,7 +316,7 @@ This integration is provided **as-is, without any warranty**. Data is retrieved 
 
 ## License
 
-Source code: MIT — see [LICENSE](LICENSE). Avalanche bulletin data: CC BY 4.0 (SLF) — see [NOTICE.md](NOTICE.md).
+Source code: MIT — see [LICENSE](https://github.com/prusuino/ha_swiss_avalanche_bulletin/blob/main/LICENSE). Avalanche bulletin data: CC BY 4.0 (SLF) — see [NOTICE.md](https://github.com/prusuino/ha_swiss_avalanche_bulletin/blob/main/NOTICE.md).
 
 ## Related integrations
 
