@@ -35,9 +35,12 @@ API_ERRORS = (aiohttp.ClientError, TimeoutError, ValueError)
 
 
 def _answered(err: BaseException) -> bool:
-    """Whether the service answered at all: with an error status or with
-    something that is not JSON, rather than not reaching it in time."""
-    return isinstance(err, (aiohttp.ClientResponseError, ValueError))
+    """Whether the service answered for this station: with a client error
+    status or with something that is not JSON. Not reaching it in time, and a
+    server error (5xx: the service itself is down), count as no answer."""
+    if isinstance(err, aiohttp.ClientResponseError):
+        return err.status < 500
+    return isinstance(err, ValueError)
 
 
 async def async_resolve_sector(hass: HomeAssistant, lat: float, lon: float) -> dict:

@@ -289,6 +289,26 @@ async def test_stations_the_service_refuses_are_named(hass: HomeAssistant, enabl
     }
 
 
+async def test_a_service_that_is_down_raises_the_host_notice(hass: HomeAssistant, enable_custom_integrations) -> None:
+    """A server error for every station is the service being down: the host
+    notice, no notice per station."""
+    entry = MockConfigEntry(domain=DOMAIN, title="IMIS", data={CONF_MODE: MODE_IMIS, CONF_IMIS_STATIONS: [WFJ, KLO]})
+    with (
+        patch(COORD + "async_fetch_station_measurements", return_value=_reading(snow_height=80.0)),
+        patch(COORD + "async_fetch_daily_snow", return_value={}),
+    ):
+        assert await _setup(hass, entry)
+    request = aiohttp.RequestInfo(URL("https://measurement-api.slf.ch/x"), "GET", CIMultiDictProxy(CIMultiDict()))
+    down = aiohttp.ClientResponseError(request, (), status=503)
+    with (
+        patch(COORD + "async_fetch_station_measurements", side_effect=down),
+        patch(COORD + "async_fetch_daily_snow", return_value={}),
+    ):
+        for _ in range(12):
+            await entry.runtime_data.imis.async_refresh()
+    assert _issues(hass) == {"unreachable_measurement-api.slf.ch"}
+
+
 async def test_removed_favourite_loses_its_device(hass: HomeAssistant, enable_custom_integrations) -> None:
     entry = MockConfigEntry(domain=DOMAIN, title="IMIS", data={CONF_MODE: MODE_IMIS, CONF_IMIS_STATIONS: [WFJ, KLO]})
     with (
